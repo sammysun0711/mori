@@ -70,6 +70,7 @@ option(BUILD_XGMI_NETMON "Build xgmi-netmon, the XGMI bandwidth recorder (tools/
 # libmori_ras. ON builds the runtime in, still off until MORI_RAS_ENABLE=1.
 option(BUILD_RAS "Whether to build the MORI RAS runtime" OFF)
 option(BUILD_TESTS "Whether to build mori CPP tests" ON)
+option(BUILD_EVALUATION "Build the MORI-IO evaluation tools in evaluation/" OFF)
 option(ENABLE_PROFILER "Enable kernel profiling" OFF)
 option(ENABLE_DEBUG_PRINTF "Enable debug printf in device kernels" OFF)
 option(ENABLE_STANDARD_MOE_ADAPT "Enable standard moe adapt" OFF)
@@ -403,6 +404,14 @@ endif()
 if(BUILD_TESTS)
   enable_testing()
   add_subdirectory(tests/cpp)
+endif()
+
+if(BUILD_EVALUATION)
+  if(NOT USE_ROCM OR NOT BUILD_APPLICATION OR NOT BUILD_IO OR NOT BUILD_TESTS)
+    message(FATAL_ERROR
+      "BUILD_EVALUATION requires USE_ROCM, BUILD_APPLICATION, BUILD_IO, and BUILD_TESTS")
+  endif()
+  add_subdirectory(evaluation)
 endif()
 
 # ---------------------------------------------------------------------------

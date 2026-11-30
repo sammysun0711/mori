@@ -1,0 +1,6 @@
+# All new generated measurements and plots live under runs/.
+__pycache__/
+*.pyc
+/runs/
+# The standalone report is a retained output, not benchmark source.
+/mori_io_report.html
